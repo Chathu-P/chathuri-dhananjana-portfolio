@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import { Github, Star, ArrowUpRight, X, ChevronLeft } from "lucide-react";
+import { Github, Star, ArrowUpRight, X, ChevronLeft, ZoomIn } from "lucide-react";
 
 const categories = [
   "All",
@@ -41,9 +41,9 @@ type Project = {
 
 const projects: Project[] = [
   {
-    title: "01. IoT-Enabled Explainable Prediction of Diabetic Foot Ulcers",
+    title: "01. IoT-Enabled Explainable for Risk Prediction of Diabetic Foot Ulcers",
     fullTitle:
-      "IoT-Enabled Explainable Prediction of Diabetic Foot Ulcers Using Thermal Imaging and Clinical Data",
+      "IoT-Enabled Explainable Risk Prediction of Diabetic Foot Ulcers Using Thermal Imaging and Clinical Data",
     subtitle: "Final-Year Undergraduate Research Project | Uva Wellassa University",
     category: "AI & Research",
     status: "In Progress",
@@ -77,10 +77,7 @@ const projects: Project[] = [
           label: "IoT–AI System Integration",
           text: "Working towards integrating the trained prediction model with the IoT platform to establish an end-to-end intelligent system connecting thermal data acquisition, data processing, risk prediction, and explainable outputs.",
         },
-        {
-          label: "System Evaluation",
-          text: "Planning to evaluate prediction performance using accuracy, precision, recall, F1-score, sensitivity, specificity, and ROC-AUC, alongside system-level considerations such as processing time and deployment feasibility.",
-        },
+
       ],
     },
     techGroups: [
@@ -90,9 +87,7 @@ const projects: Project[] = [
           "Machine Learning",
           "Deep Learning",
           "Multimodal Learning",
-          "Explainable AI",
-          "SHAP",
-          "Grad-CAM",
+          "Explainable AI with SHAP and and Grad-CAM",
         ],
       },
       {
@@ -212,7 +207,7 @@ const projects: Project[] = [
     title: "03. AgriLink",
     fullTitle: "AgriLink: A Global Agricultural Marketplace",
     subtitle:
-      "Second-Year Group Project | BSc. (Hons) in Computer Science and Technology, Uva Wellassa University",
+      "Second-Year Group Project | Uva Wellassa University",
     category: "Software Engineering",
     status: "Completed",
     image: "/agrilink.png",
@@ -277,7 +272,7 @@ const projects: Project[] = [
       ],
     },
     tags: ["React.js (Vite)", "Tailwind CSS", "PHP", "MySQL", "Figma", "GitHub"],
-    github: "https://lnkd.in/gteC6ea9",
+    github: "https://github.com/Nazik2020/Agrilink-Agri-Marketplace",
     live: null,
     featured: true,
     color: "slate",
@@ -399,7 +394,7 @@ const projects: Project[] = [
       },
     ],
     tags: ["React.js", "FastAPI", "Python", "Scikit-learn", "Tailwind CSS", "SQLAlchemy"],
-    github: "https://github.com",
+    github: null,
     live: null,
     featured: true,
     color: "violet",
@@ -487,30 +482,50 @@ export default function Projects() {
   const [activeCategory, setActiveCategory] = useState<(typeof categories)[number]>("All");
   const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState<(typeof projects)[number] | null>(null);
+  const [hoveredImage, setHoveredImage] = useState(false);
+  const [pinnedImage, setPinnedImage] = useState(false);
   const pushedModalHistoryRef = useRef(false);
+  const pinnedImageRef = useRef(false);
+
+  const setImagePinned = useCallback((pinned: boolean) => {
+    pinnedImageRef.current = pinned;
+    setPinnedImage(pinned);
+  }, []);
 
   const openModal = useCallback((project: (typeof projects)[number]) => {
+    setHoveredImage(false);
+    setImagePinned(false);
     setSelectedProject(project);
     if (typeof window !== "undefined" && !pushedModalHistoryRef.current) {
       window.history.pushState({ ...window.history.state, projectModal: true }, "");
       pushedModalHistoryRef.current = true;
     }
-  }, []);
+  }, [setImagePinned]);
 
   const closeModal = useCallback(() => {
+    setHoveredImage(false);
+    setImagePinned(false);
     setSelectedProject(null);
     if (typeof window !== "undefined" && pushedModalHistoryRef.current) {
       pushedModalHistoryRef.current = false;
       window.history.back();
     }
-  }, []);
+  }, [setImagePinned]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key !== "Escape") return;
+      if (pinnedImageRef.current) {
+        setImagePinned(false);
+        setHoveredImage(false);
+        return;
+      }
+      closeModal();
     };
     const onPopState = () => {
       pushedModalHistoryRef.current = false;
+      setHoveredImage(false);
+      setImagePinned(false);
       setSelectedProject(null);
     };
     window.addEventListener("keydown", onKeyDown);
@@ -519,7 +534,7 @@ export default function Projects() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("popstate", onPopState);
     };
-  }, [closeModal]);
+  }, [closeModal, setImagePinned]);
 
   const filteredProjects =
     activeCategory === "All"
@@ -729,65 +744,82 @@ export default function Projects() {
               <X size={18} />
             </button>
 
-            {/* Modal header image / banner */}
-            {selectedProject.image ? (
-              <div className="relative w-full bg-[#060913] border-b border-white/10 flex items-center justify-center">
-                <Image
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  width={1600}
-                  height={1000}
-                  className="w-full h-auto max-h-[40vh] sm:max-h-[65vh] object-contain"
-                />
-              </div>
-            ) : (
-              <div className="relative h-40 w-full bg-gradient-to-br from-indigo-950/70 via-[#0b0f19] to-violet-950/60 border-b border-white/10 flex items-center justify-center">
-                <span className="font-mono text-xs uppercase tracking-widest text-indigo-300/60">
-                  {selectedProject.category}
-                </span>
-              </div>
-            )}
-
             {/* Modal body */}
-            <div className="p-4 sm:p-6 md:p-8">
-              <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="font-mono text-xs text-indigo-400 uppercase tracking-wider">
-                  {selectedProject.category}
-                </span>
-                <span className="text-gray-600">•</span>
-                <span
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono border ${(statusMap[selectedProject.status] ?? statusMap.Published).pill
-                    }`}
-                >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${(statusMap[selectedProject.status] ?? statusMap.Published).dot
-                      }`}
-                  />
-                  {selectedProject.status}
-                </span>
-                {selectedProject.featured && (
-                  <span
-                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono border ${colorMap[selectedProject.color].badge
-                      }`}
-                  >
-                    <Star size={10} /> featured
-                  </span>
+            <div className="p-5 sm:p-6 md:p-8">
+              <div
+                className={`mb-6 ${selectedProject.image
+                  ? "grid grid-cols-1 md:grid-cols-12 gap-6 items-start"
+                  : ""
+                  }`}
+              >
+                {/* Left: Title, metadata & overview text */}
+                <div className={selectedProject.image ? "md:col-span-7" : ""}>
+                  <div className="flex flex-wrap items-center gap-2 mb-3 pr-10 md:pr-0">
+                    <span className="font-mono text-xs text-indigo-400 uppercase tracking-wider">
+                      {selectedProject.category}
+                    </span>
+                    <span className="text-gray-600">•</span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono border ${(statusMap[selectedProject.status] ?? statusMap.Published).pill
+                        }`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${(statusMap[selectedProject.status] ?? statusMap.Published).dot
+                          }`}
+                      />
+                      {selectedProject.status}
+                    </span>
+                    {selectedProject.featured && (
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono border ${colorMap[selectedProject.color].badge
+                          }`}
+                      >
+                        <Star size={10} /> featured
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="text-xl sm:text-2xl font-bold text-white mb-1.5 leading-snug pr-10 md:pr-0">
+                    {selectedProject.fullTitle ?? selectedProject.title}
+                  </h3>
+
+                  {selectedProject.subtitle && (
+                    <p className="font-mono text-xs text-indigo-300/90 mb-4">
+                      {selectedProject.subtitle}
+                    </p>
+                  )}
+
+                  <p className="text-gray-300 text-sm sm:text-base leading-relaxed mt-3 text-justify">
+                    {selectedProject.description}
+                  </p>
+                </div>
+
+                {/* Right: Project image (hover or click to pop out) */}
+                {selectedProject.image && (
+                  <div className="md:col-span-5 md:pt-8">
+                    <button
+                      type="button"
+                      onMouseEnter={() => setHoveredImage(true)}
+                      onMouseLeave={() => setHoveredImage(false)}
+                      onClick={() => setImagePinned(true)}
+                      aria-label={`Preview ${selectedProject.title} image`}
+                      className="group/img relative w-full rounded-xl overflow-hidden bg-[#060913] border border-white/15 hover:border-indigo-400/50 transition-all cursor-zoom-in block text-left"
+                    >
+                      <Image
+                        src={selectedProject.image}
+                        alt={selectedProject.title}
+                        width={1600}
+                        height={1000}
+                        className="w-full h-auto max-h-64 sm:max-h-72 object-contain transition-transform duration-300 group-hover/img:scale-[1.03]"
+                      />
+                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 text-[11px] font-mono text-gray-200">
+                        <ZoomIn size={12} className="text-indigo-400" />
+                        <span>Hover / Click</span>
+                      </span>
+                    </button>
+                  </div>
                 )}
               </div>
-
-              <h3 className="text-xl sm:text-2xl font-bold text-white mb-1.5 leading-snug">
-                {selectedProject.fullTitle ?? selectedProject.title}
-              </h3>
-
-              {selectedProject.subtitle && (
-                <p className="font-mono text-xs text-indigo-300/90 mb-4">
-                  {selectedProject.subtitle}
-                </p>
-              )}
-
-              <p className="text-gray-300 text-sm sm:text-base leading-relaxed mb-6 mt-3 text-justify">
-                {selectedProject.description}
-              </p>
 
               {selectedProject.highlights && (
                 <div className="mb-6">
@@ -935,6 +967,44 @@ export default function Projects() {
               </div>
 
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Enlarged Image Popup (triggered on hover or click) */}
+      {selectedProject?.image && (hoveredImage || pinnedImage) && (
+        <div
+          className={`fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 ${pinnedImage ? "pointer-events-auto" : "pointer-events-none"
+            }`}
+          onClick={() => {
+            setImagePinned(false);
+            setHoveredImage(false);
+          }}
+        >
+          <div
+            className="relative max-w-5xl w-full max-h-[88vh] flex items-center justify-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {pinnedImage && (
+              <button
+                type="button"
+                onClick={() => {
+                  setImagePinned(false);
+                  setHoveredImage(false);
+                }}
+                className="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/75 border border-white/20 text-gray-200 hover:text-white hover:bg-black transition-colors cursor-pointer"
+                aria-label="Close image preview"
+              >
+                <X size={18} />
+              </button>
+            )}
+            <Image
+              src={selectedProject.image}
+              alt={selectedProject.title}
+              width={1600}
+              height={1000}
+              className="w-auto max-w-full max-h-[85vh] object-contain rounded-xl border border-white/15 bg-[#060913] shadow-2xl"
+            />
           </div>
         </div>
       )}

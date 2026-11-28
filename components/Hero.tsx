@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Github, Linkedin, Mail, Download, ChevronDown } from "lucide-react";
+import { Github, Linkedin, Mail, ChevronDown } from "lucide-react";
 
 const roles = [
   "Software Engineer Intern",
@@ -124,14 +124,6 @@ export default function Hero() {
             className="px-8 py-3.5 rounded-xl glass border border-white/10 text-white font-semibold text-sm hover:border-indigo-400/40 hover:text-indigo-300 transition-all hover:scale-105"
           >
             Contact Me
-          </a>
-          <a
-            href="/resume.pdf"
-            download
-            className="flex items-center gap-2 px-8 py-3.5 rounded-xl glass border border-violet-500/20 text-violet-300 font-semibold text-sm hover:border-violet-400/40 hover:text-violet-200 transition-all hover:scale-105"
-          >
-            <Download size={16} />
-            Resume
           </a>
         </div>
 

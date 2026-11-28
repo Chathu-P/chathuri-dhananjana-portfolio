@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const stats = [
   { label: "Academic Status", value: "Final Year", icon: GraduationCap },
-  { label: "Practical Experience", value: "10+ Projects", icon: FolderGit2 },
+  { label: "Practical Experience", value: "5+ Projects", icon: FolderGit2 },
   { label: "Research Interests", value: "AI + ML", icon: Brain },
   { label: "Development", value: "Full Stack", icon: Layers },
 ];
@@ -66,7 +66,7 @@ export default function About() {
               opportunities to learn, experiment, and turn innovative ideas into practical solutions.
             </p>
             <p className="text-gray-400 leading-relaxed">
-              I believe great technology goes beyond writing code — it&apos;s about creating
+              I believe great technology goes beyond writing code, it&apos;s about creating
               meaningful experiences, solving real-world problems, and continuously pushing the
               boundaries of what&apos;s possible.
             </p>

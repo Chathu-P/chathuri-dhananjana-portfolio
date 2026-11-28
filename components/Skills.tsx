@@ -14,7 +14,7 @@ const skillGroups = [
     category: "Backend Development",
     color: "violet",
     skills: [
-      "FastAPI", "Java Spring Boot", "Node.js",
+      "FastAPI", "Java Spring Boot", "ASP.NET Core", "Node.js",
       "RESTful APIs", "JWT Authentication", "Hibernate",
     ],
   },
@@ -28,14 +28,14 @@ const skillGroups = [
     color: "indigo",
     skills: [
       "Machine Learning", "Deep Learning", "Explainable AI (XAI)",
-      "TensorFlow", "PyTorch", "OpenCV", "SHAP", "Grad-CAM",
+      "TensorFlow", "PyTorch", "OpenCV",
     ],
   },
   {
     category: "Development Tools & Platforms",
     color: "violet",
     skills: [
-      "Git", "GitHub", "Postman", "Swagger / OpenAPI",
+      "Git", "GitHub", "Postman", "Swagger",
       "Google Colab", "Jupyter Notebook", "VS Code",
       "pgAdmin", "Figma",
     ],
@@ -47,7 +47,7 @@ const skillGroups = [
       "Object-Oriented Programming (OOP)",
       "Software Development Life Cycle (SDLC)",
       "Agile Methodology", "Jira",
-      "Problem Solving", "System Design",
+      "Problem Solving", "System Design", "Data structures"
     ],
   },
 ];
