@@ -67,7 +67,7 @@ export default function Navbar() {
           <li>
             <a
               href="/resume.pdf"
-              download
+              download="Chathuri_Dhananjana_CV.pdf"
               className="ml-3 inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-semibold text-sm hover:opacity-90 transition-opacity"
             >
               <Download size={15} />
@@ -100,7 +100,7 @@ export default function Navbar() {
           ))}
           <a
             href="/resume.pdf"
-            download
+            download="Chathuri_Dhananjana_CV.pdf"
             onClick={() => setMenuOpen(false)}
             className="mt-3 py-2 flex items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-600 text-white font-semibold text-sm"
           >
