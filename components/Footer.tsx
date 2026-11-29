@@ -1,5 +1,5 @@
 "use client";
-import { Github, Linkedin, Mail, Download, Heart } from "lucide-react";
+import { Github, Linkedin, Mail, Download } from "lucide-react";
 
 const links = [
   { href: "#about", label: "About" },

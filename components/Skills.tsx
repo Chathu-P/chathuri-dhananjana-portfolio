@@ -127,7 +127,7 @@ export default function Skills() {
                   className={`glass glass-hover rounded-2xl p-6 border ${c.border}`}
                 >
                   <h4 className={`font-mono text-sm font-semibold mb-4 ${c.heading}`}>
-                    // {group.category}
+                    {"//"} {group.category}
                   </h4>
                   <div className="flex flex-wrap gap-2">
                     {group.skills.map((skill) => (
@@ -157,7 +157,7 @@ export default function Skills() {
           <div className="grid md:grid-cols-3 gap-6">
             <div className={`glass glass-hover rounded-2xl p-6 border md:col-span-2 ${colorMap.indigo.border}`}>
               <h4 className={`font-mono text-sm font-semibold mb-4 ${colorMap.indigo.heading}`}>
-                // Soft Skills
+                {"//"} Soft Skills
               </h4>
               <div className="flex flex-wrap gap-2">
                 {softSkills.map((skill) => (
@@ -173,7 +173,7 @@ export default function Skills() {
 
             <div className={`glass glass-hover rounded-2xl p-6 border ${colorMap.blue.border}`}>
               <h4 className={`font-mono text-sm font-semibold mb-4 ${colorMap.blue.heading}`}>
-                // Languages
+                {"//"} Languages
               </h4>
               <div className="flex flex-wrap gap-2">
                 {languages.map((lang) => (
